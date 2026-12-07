@@ -1,3 +1,14 @@
+// Keep the top of the post short: the authorship line joins the date, and the tags go to the end.
+(function () {
+  var head = document.querySelector('.post-header'), bar = document.getElementById('au-toolbar');
+  if (head && bar) {
+    var time = head.querySelector('time');
+    if (time) time.after(bar); else head.appendChild(bar);
+    var tags = head.querySelector('.tags'), article = head.closest('article');
+    if (tags && article) article.appendChild(tags);
+  }
+  if (bar) bar.classList.add('au-placed');
+})();
 (function () {
   var b = document.getElementById('au-toggle');
   if (!b) return;
