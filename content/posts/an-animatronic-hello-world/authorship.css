@@ -3,7 +3,9 @@
 main, article, .post-content { min-width: 0; }
 .layout > main { width: 100%; }
 .post-content pre { max-width: 100%; overflow-x: auto; }
-.post-content img, .post-content video { max-width: 100%; height: auto; }
+.post-content img, .post-content video { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.au-video { position: relative; max-width: 640px; margin: 1rem auto; aspect-ratio: 16 / 9; }
+.au-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .au-toolbar { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; margin: -.5rem 0 1.5rem;
   font-size: .8rem; color: var(--text-muted); }
 .au-toolbar a { color: var(--text-muted); }
