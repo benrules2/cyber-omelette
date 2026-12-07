@@ -126,79 +126,79 @@ tags: ["robot", "animatronics", "esp32", "3d print", "voice", "ai"]
 <a href="an-animatronic-hello-world/atom-echo-speaker-wires-soldered.jpg"><img src="an-animatronic-hello-world/atom-echo-speaker-wires-soldered.jpg" width="480" alt="atom echo speaker wires soldered"></a>
 
 Then connecting these new extended wires to your 4 Ohm speaker will give much louder sound!</span>
+<span class="au au-ben" title="Human · written Dec 7">
+<a href="an-animatronic-hello-world/wiring-atom-echo-speaker-usb-c.jpg"><img src="an-animatronic-hello-world/wiring-atom-echo-speaker-usb-c.jpg" width="480" alt="wiring atom echo speaker usb c"></a></span>
 
 </details>
-<span class="au au-ben" title="Human · written Dec 7">>
-> <a href="an-animatronic-hello-world/wiring-atom-echo-speaker-usb-c.jpg"><img src="an-animatronic-hello-world/wiring-atom-echo-speaker-usb-c.jpg" width="480" alt="wiring atom echo speaker usb c"></a></span>
 
 <details><summary><strong>Connecting the Power</strong></summary>
 
 <span class="au au-ben" title="Human · written Nov 27">Because the ESP32 doesn't output enough power on its own, you'll want to get an external power supply.</span> <span class="au au-ben" title="Human · written Nov 27">I found a USB one that allows a single input however, with multiple devices powered.</span> <span class="au au-both" title="Both · 80% AI · written Nov 27">Using a USB-C breakout board, solder two wires to its VBUS (5V) and GND pads.</span> <span class="au au-ben" title="Human · written Nov 28">These can then be plugged into the 5V and GND pins on the Atom.</span>  <span class="au au-ben" title="Human · written Nov 28">The servos should also take their power directly from the USB power supply, rather than the Atom Pins.</span> <span class="au au-ben" title="Human · written Nov 28">I do this by using a small breadboard with the direct USB power POS and GND.</span> <span class="au au-ben" title="Human · written Nov 28">Servo power is pulled from the breadboard.</span>
+<span class="au au-both" title="Both · 11% AI · written Nov 28">
+<a href="an-animatronic-hello-world/wiring-diagram-atom-echo.jpg"><img src="an-animatronic-hello-world/wiring-diagram-atom-echo.jpg" width="600" alt="wiring diagram atom echo"></a>
+
+<a href="an-animatronic-hello-world/wiring-breadboard-power.jpg"><img src="an-animatronic-hello-world/wiring-breadboard-power.jpg" width="480" alt="wiring breadboard power"></a>
+
+Sharing the same power supply means you get a common ground for the servos, and the Atom as well, which is needed for a clean servo signal.</span> <span class="au au-both" title="Both · 12% AI · written Nov 28">If you're finding noise or restarts as well, you can also add a capacitor across the 5V and GND inputs for the servo power rail.</span> <span class="au au-ben" title="Human · written Nov 28">I only did this on my Pumpkin robot however (see the [demo below](#multiple-heads-multiple-robot-mechanisms)), and didn't need it for the 3d printed ones.</span> <span class="au au-both" title="Both · 47% AI · written Nov 28">The custom board has a 470 µF one built in too, so gets taken care of automatically.</span>
 
 </details>
-<span class="au au-both" title="Both · 11% AI · written Nov 28">>
-> <a href="an-animatronic-hello-world/wiring-diagram-atom-echo.jpg"><img src="an-animatronic-hello-world/wiring-diagram-atom-echo.jpg" width="600" alt="wiring diagram atom echo"></a>
->
-> <a href="an-animatronic-hello-world/wiring-breadboard-power.jpg"><img src="an-animatronic-hello-world/wiring-breadboard-power.jpg" width="480" alt="wiring breadboard power"></a>
->
-> Sharing the same power supply means you get a common ground for the servos, and the Atom as well, which is needed for a clean servo signal.</span> <span class="au au-both" title="Both · 12% AI · written Nov 28">If you're finding noise or restarts as well, you can also add a capacitor across the 5V and GND inputs for the servo power rail.</span> <span class="au au-ben" title="Human · written Nov 28">I only did this on my Pumpkin robot however (see the [demo below](#multiple-heads-multiple-robot-mechanisms)), and didn't need it for the 3d printed ones.</span> <span class="au au-both" title="Both · 47% AI · written Nov 28">The custom board has a 470 µF one built in too, so gets taken care of automatically.</span>
 
 <details><summary><strong>Connecting the Motors</strong></summary>
 
 <span class="au au-ben" title="Human · written Nov 27">To connect the motors, you simply need to find the right pins to match your firmware.</span> <span class="au au-both" title="Both · 5% AI · written Nov 27">If you follow what is in my repo, you'll want the eyes on **G25** and the mouth on **G21**.</span>
+<span class="au au-both" title="Both · 75% AI · written Nov 27">
+Each SG90 has three wires:
+
+| Servo wire | Goes to |
+| --- | --- |
+| Orange (signal) | G21 for the jaw, G25 for the eyes |
+| Red (5V) | 5V from your supply |
+| Brown (ground) | GND, shared with the Atom |
+
+A few gotchas I hit along the way:
+- **Don't borrow the audio pins.** G19, G22, G23 and G33 run the Atom Echo's mic and speaker, using those can mess with the playback and speaker outputs, so should be avoided.</span>
+<span class="au au-both" title="Both · 96% AI · written Nov 27">- **The Grove port works too.** It has 5V, GND and two more pins, which is handy if you'd rather not solder to the header.</span> <span class="au au-both" title="Both · 95% AI · written Nov 27">I soldered dupont wires onto the end of a Grove extension cable in the [Pumpkin version](#multiple-heads-multiple-robot-mechanisms) of this.</span>
+<span class="au au-both" title="Both · 16% AI · written Nov 27">- **Don't worry about exact servo angles.** - I leave the servo horn roughly in the middle, and on the SG90s just feel by hand it has some range.</span> <span class="au au-ben" title="Human · written Nov 27">Both the mouth and eyes can be calibrated after install, or adjusted if needed pretty easily.</span>
 
 </details>
-<span class="au au-both" title="Both · 75% AI · written Nov 27">>
-> Each SG90 has three wires:
->
-> | Servo wire | Goes to |
-> | --- | --- |
-> | Orange (signal) | G21 for the jaw, G25 for the eyes |
-> | Red (5V) | 5V from your supply |
-> | Brown (ground) | GND, shared with the Atom |
->
-> A few gotchas I hit along the way:
-> - **Don't borrow the audio pins.** G19, G22, G23 and G33 run the Atom Echo's mic and speaker, using those can mess with the playback and speaker outputs, so should be avoided.</span>
-<span class="au au-both" title="Both · 96% AI · written Nov 27">> - **The Grove port works too.** It has 5V, GND and two more pins, which is handy if you'd rather not solder to the header.</span> <span class="au au-both" title="Both · 95% AI · written Nov 27">I soldered dupont wires onto the end of a Grove extension cable in the [Pumpkin version](#multiple-heads-multiple-robot-mechanisms) of this.</span>
-<span class="au au-both" title="Both · 16% AI · written Nov 27">> - **Don't worry about exact servo angles.** - I leave the servo horn roughly in the middle, and on the SG90s just feel by hand it has some range.</span> <span class="au au-ben" title="Human · written Nov 27">Both the mouth and eyes can be calibrated after install, or adjusted if needed pretty easily.</span>
 
 <details><summary><strong>Installing the Firmware</strong></summary>
 
 <span class="au au-ben" title="Human · written Nov 28">For the firmware, I kept the instructions as minimal as possible.</span> <span class="au au-ben" title="Human · written Nov 28">I want my server to do the thinking, so the microcontrollers focus on simply streaming audio to the server, playing audio back from the server, and driving the motors from the server.</span>
+<span class="au au-both" title="Both · 18% AI · written Nov 28">
+Once flashed, you should see a "Robo Head Setup" wifi network appear as well.</span> <span class="au au-ben" title="Human · written Nov 28">This lets you connect the device to your own wifi, and send local-network commands instead of USB.</span> <span class="au au-ben" title="Human · written Nov 28">There is also a field to connect to a server, so if you host an instance of my medusa server, you should update the server field accordingly.</span>
+<span class="au au-both" title="Both · 70% AI · written Nov 27">The status LED tells you where it's at:
+
+| Colour | Meaning |
+| --- | --- |
+| Yellow | Wi-Fi setup hotspot is open |
+| Red | Joining Wi-Fi |
+| Orange | On Wi-Fi, looking for the server |
+| Green | Connected; talk to it |
+| Purple | Updating over Wi-Fi |
+
+**Flashing**
+The M5Stack Firmware can be found under the `firmware/atom` folder in my [Egg Town Animatronics repo](https://github.com/benrules2/Egg-Town-Animatronics).</span> <span class="au au-ben" title="Human · written Nov 28">I like to use VSCode with the PlatformIO extension to flash the device.</span> <span class="au au-both" title="Both · 64% AI · written Nov 27">To flash it, install [PlatformIO](https://platformio.org/install) (the VS Code extension is easiest), then:
+
+```bash
+git clone https://github.com/benrules2/Egg-Town-Animatronics.git egg-town-animatronics
+cd egg-town-animatronics/firmware
+cp .env.example .env   # set ROBOT_HEAD_OTA_PASSWORD to any random string
+cd atom
+pio run -t upload
+```
+
+**First test: the echo server.** Before any AI, check the mic, Wi-Fi and speaker with the starter server.</span> <span class="au au-both" title="Both · 69% AI · written Nov 28">It just repeats what it hears:
+
+```bash
+cd egg-town-animatronics/server/starter
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python server.py --echo
+```
+
+The head finds it on your network by itself.</span> <span class="au au-ai" title="AI · written Nov 28">When the LED goes green, say something and it should say it back.</span> <span class="au au-ai" title="AI · written Nov 28">If it's stuck on orange, check the head and the computer are on the same network (on macOS, allow Python through the firewall when asked).</span>
 
 </details>
-<span class="au au-both" title="Both · 18% AI · written Nov 28">>
-> Once flashed, you should see a "Robo Head Setup" wifi network appear as well.</span> <span class="au au-ben" title="Human · written Nov 28">This lets you connect the device to your own wifi, and send local-network commands instead of USB.</span> <span class="au au-ben" title="Human · written Nov 28">There is also a field to connect to a server, so if you host an instance of my medusa server, you should update the server field accordingly.</span>
-<span class="au au-both" title="Both · 70% AI · written Nov 27">> The status LED tells you where it's at:
->
-> | Colour | Meaning |
-> | --- | --- |
-> | Yellow | Wi-Fi setup hotspot is open |
-> | Red | Joining Wi-Fi |
-> | Orange | On Wi-Fi, looking for the server |
-> | Green | Connected; talk to it |
-> | Purple | Updating over Wi-Fi |
->
-> **Flashing**
-> The M5Stack Firmware can be found under the `firmware/atom` folder in my [Egg Town Animatronics repo](https://github.com/benrules2/Egg-Town-Animatronics).</span> <span class="au au-ben" title="Human · written Nov 28">I like to use VSCode with the PlatformIO extension to flash the device.</span> <span class="au au-both" title="Both · 64% AI · written Nov 27">To flash it, install [PlatformIO](https://platformio.org/install) (the VS Code extension is easiest), then:
->
-> ```bash
-> git clone https://github.com/benrules2/Egg-Town-Animatronics.git egg-town-animatronics
-> cd egg-town-animatronics/firmware
-> cp .env.example .env   # set ROBOT_HEAD_OTA_PASSWORD to any random string
-> cd atom
-> pio run -t upload
-> ```
->
-> **First test: the echo server.** Before any AI, check the mic, Wi-Fi and speaker with the starter server.</span> <span class="au au-both" title="Both · 69% AI · written Nov 28">It just repeats what it hears:
->
-> ```bash
-> cd egg-town-animatronics/server/starter
-> python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-> .venv/bin/python server.py --echo
-> ```
->
-> The head finds it on your network by itself.</span> <span class="au au-ai" title="AI · written Nov 28">When the LED goes green, say something and it should say it back.</span> <span class="au au-ai" title="AI · written Nov 28">If it's stuck on orange, check the head and the computer are on the same network (on macOS, allow Python through the firewall when asked).</span>
 
 <details><summary><strong>Extras: Wi-Fi Updates and Command Line</strong></summary>
 
