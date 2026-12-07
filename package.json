@@ -7,7 +7,8 @@
     "convert": "node scripts/convert.js",
     "build": "node scripts/build.js",
     "all": "npm run convert && npm run build",
-    "serve": "npx serve site"
+    "serve": "npx serve site",
+    "lock": "node scripts/lock.js"
   },
   "dependencies": {
     "xml2js": "^0.6.2",

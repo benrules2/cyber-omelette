@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, copyFileSync, existsSync, cpSync, statSync } from 'fs';
 import { marked } from 'marked';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -305,6 +305,7 @@ async function main() {
       date: frontmatter.date,
       slug: frontmatter.slug,
       tags: frontmatter.tags,
+      unlisted: frontmatter.unlisted === 'true',
       html,
       preview,
     };
@@ -312,8 +313,8 @@ async function main() {
     post.categories = categorizePost(post);
     posts.push(post);
 
-    // Build tag index
-    if (post.tags) {
+    // Build tag index (unlisted pages get a page but no listing)
+    if (post.tags && !post.unlisted) {
       for (const tag of post.tags) {
         if (!tagMap.has(tag)) tagMap.set(tag, []);
         tagMap.get(tag).push(post);
@@ -322,11 +323,12 @@ async function main() {
   }
 
   posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+  const listed = posts.filter(p => !p.unlisted);
 
   // Build category → posts mapping
   const categoryPosts = {};
   for (const category of Object.keys(CATEGORIES)) {
-    categoryPosts[category] = posts.filter(p => p.categories.includes(category));
+    categoryPosts[category] = listed.filter(p => p.categories.includes(category));
   }
 
   // Write individual post pages
@@ -334,6 +336,15 @@ async function main() {
     const postHtml = postTemplate(post, categoryPosts);
     writeFileSync(join(POSTS_OUT_DIR, `${post.slug}.html`), postHtml);
     console.log(`  ✓ posts/${post.slug}.html`);
+  }
+
+  // Copy each post's own folder (photos, video, scripts): content/posts/<slug>/ -> site/posts/<slug>/
+  for (const entry of readdirSync(POSTS_DIR)) {
+    const src = join(POSTS_DIR, entry);
+    if (statSync(src).isDirectory()) {
+      cpSync(src, join(POSTS_OUT_DIR, entry), { recursive: true });
+      console.log(`  ✓ posts/${entry}/`);
+    }
   }
 
   // Write tag pages
@@ -345,7 +356,7 @@ async function main() {
   }
 
   // Write index page
-  const indexHtml = indexTemplate(posts, categoryPosts);
+  const indexHtml = indexTemplate(listed, categoryPosts);
   writeFileSync(join(SITE_DIR, 'index.html'), indexHtml);
   console.log('  ✓ index.html');
 
