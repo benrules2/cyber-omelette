@@ -285,7 +285,12 @@ async function main() {
   for (const file of files) {
     const content = readFileSync(join(POSTS_DIR, file), 'utf-8');
     const { frontmatter, body } = parseFrontmatter(content);
-    const html = await marked(body);
+    // Headings get ids and a hover "#" link, so any section can be linked to
+    const html = (await marked(body)).replace(/<h([1-4])>([\s\S]*?)<\/h\1>/g, (all, n, inner) => {
+      const id = inner.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, '').trim().toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
+      return id ? `<h${n} id="${id}">${inner} <a class="heading-anchor" href="#${id}" aria-label="Link to this section">#</a></h${n}>` : all;
+    });
 
     // Extract preview (~50 words) from markdown body
     const plainText = body

@@ -104,7 +104,7 @@ tags: ["robot", "animatronics", "esp32", "3d print", "voice", "ai"]
 
 ## <span class="au au-ben" title="Human · written Nov 27">2. Connecting to a Microcontroller</span>
 
-<span class="au au-ben" title="Human · written Dec 7">I started this project with a Raspberry Pi, and then moved to an M5 Atom stack with a speaker soldered on.</span> <span class="au au-ben" title="Human · written Dec 7">From there, I got a custom PCB printed, which was my final form for the heads.</span> <span class="au au-ai" title="AI · written Dec 7">The board files are now in the repo, and I'm gauging interest in a bulk run (see #Getting a Board).</span> <span class="au au-both" title="Both · 32% AI · written Dec 7">But since not everyone wants to order a PCB, I am also sharing the steps to hack your M5 Atom stack, in addition to the custom PCB path.</span>
+<span class="au au-ben" title="Human · written Dec 7">I started this project with a Raspberry Pi, and then moved to an M5 Atom stack with a speaker soldered on.</span> <span class="au au-ben" title="Human · written Dec 7">From there, I got a custom PCB printed, which was my final form for the heads.</span> <span class="au au-ai" title="AI · written Dec 7">The board files are now in the repo, and I'm gauging interest in a bulk run (see [Getting a Board](#getting-a-board)).</span> <span class="au au-both" title="Both · 32% AI · written Dec 7">But since not everyone wants to order a PCB, I am also sharing the steps to hack your M5 Atom stack, in addition to the custom PCB path.</span>
 
 ### <span class="au au-ben" title="Human · written Nov 27">2a. Off-The-Shelf Atom Micro</span>
 
@@ -141,7 +141,7 @@ Then connecting these new extended wires to your 4 Ohm speaker will give much lo
 >
 > <a href="an-animatronic-hello-world/wiring-breadboard-power.jpg"><img src="an-animatronic-hello-world/wiring-breadboard-power.jpg" width="480" alt="wiring breadboard power"></a>
 >
-> Sharing the same power supply means you get a common ground for the servos, and the Atom as well, which is needed for a clean servo signal.</span> <span class="au au-both" title="Both · 12% AI · written Nov 28">If you're finding noise or restarts as well, you can also add a capacitor across the 5V and GND inputs for the servo power rail.</span> <span class="au au-ben" title="Human · written Nov 28">I only did this on my Pumpkin robot however (see the demo below), and didn't need it for the 3d printed ones.</span> <span class="au au-both" title="Both · 47% AI · written Nov 28">The custom board has a 470 µF one built in too, so gets taken care of automatically.</span>
+> Sharing the same power supply means you get a common ground for the servos, and the Atom as well, which is needed for a clean servo signal.</span> <span class="au au-both" title="Both · 12% AI · written Nov 28">If you're finding noise or restarts as well, you can also add a capacitor across the 5V and GND inputs for the servo power rail.</span> <span class="au au-ben" title="Human · written Nov 28">I only did this on my Pumpkin robot however (see the [demo below](#multiple-heads-multiple-robot-mechanisms)), and didn't need it for the 3d printed ones.</span> <span class="au au-both" title="Both · 47% AI · written Nov 28">The custom board has a 470 µF one built in too, so gets taken care of automatically.</span>
 
 <details><summary><strong>Connecting the Motors</strong></summary>
 
@@ -159,7 +159,7 @@ Then connecting these new extended wires to your 4 Ohm speaker will give much lo
 >
 > A few gotchas I hit along the way:
 > - **Don't borrow the audio pins.** G19, G22, G23 and G33 run the Atom Echo's mic and speaker, using those can mess with the playback and speaker outputs, so should be avoided.</span>
-<span class="au au-both" title="Both · 96% AI · written Nov 27">> - **The Grove port works too.** It has 5V, GND and two more pins, which is handy if you'd rather not solder to the header.</span> <span class="au au-both" title="Both · 95% AI · written Nov 27">I soldered dupont wires onto the end of a Grove extension cable in the Pumpkin version of this.</span>
+<span class="au au-both" title="Both · 96% AI · written Nov 27">> - **The Grove port works too.** It has 5V, GND and two more pins, which is handy if you'd rather not solder to the header.</span> <span class="au au-both" title="Both · 95% AI · written Nov 27">I soldered dupont wires onto the end of a Grove extension cable in the [Pumpkin version](#multiple-heads-multiple-robot-mechanisms) of this.</span>
 <span class="au au-both" title="Both · 16% AI · written Nov 27">> - **Don't worry about exact servo angles.** - I leave the servo horn roughly in the middle, and on the SG90s just feel by hand it has some range.</span> <span class="au au-ben" title="Human · written Nov 27">Both the mouth and eyes can be calibrated after install, or adjusted if needed pretty easily.</span>
 
 <details><summary><strong>Installing the Firmware</strong></summary>
