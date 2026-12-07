@@ -18,5 +18,5 @@
     b.textContent = on ? 'Hide highlights' : 'Highlight the AI parts';
   }
   b.addEventListener('click', function () { set(!document.body.classList.contains('au-on')); });
-  if (location.hash === '#human-vs-ai' || location.hash === '#who-wrote-what') set(true);
+  set(true);  // highlights on by default; the button turns them off
 })();
