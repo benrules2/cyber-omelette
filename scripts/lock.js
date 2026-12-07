@@ -81,7 +81,12 @@ function lock(file) {
   if (!m) throw new Error(`${file}: no frontmatter`);
   let front = m[1];
   if (!/^unlisted:/m.test(front)) front += '\nunlisted: true';
-  const html = marked(m[2]);
+  // Give headings ids, so in-page links like (#creating-your-first-character) work
+  const html = marked(m[2]).replace(/<h([1-6])>([\s\S]*?)<\/h\1>/g, (all, n, inner) => {
+    const id = inner.replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, '').trim().toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
+    return `<h${n} id="${id}">${inner}</h${n}>`;
+  });
   const salt = randomBytes(16), iv = randomBytes(12);
   const key = pbkdf2Sync(password, salt, ITER, 32, 'sha256');
   const c = createCipheriv('aes-256-gcm', key, iv);
